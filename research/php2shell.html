@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PHP2Shell | NullTrace Research</title>
+
+    <meta name="description" content="An analysis of PHP2Shell, critical PHP vulnerabilities, exploitation attempts and Mirai-derived malware delivery.">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../database/database.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="../index.html" class="logo">
+                NULL<span>TRACE</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="../index.html">Home</a>
+                <a href="../database/index.html">Database</a>
+                <a href="index.html">Research</a>
+            </nav>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Independent Research
+            </div>
+
+        </div>
+    </header>
+
+
+    <main class="container database-page">
+
+        <section class="database-intro">
+
+            <p class="eyebrow">// RESEARCH ARTICLE</p>
+
+            <h1>PHP2Shell: Exploitation and Malware Delivery</h1>
+
+            <p>
+                <strong>Category:</strong> Vulnerability Analysis / Malware Research
+                <br>
+                <strong>Level:</strong> Beginner
+            </p>
+
+        </section>
+
+
+        <section class="malware-details">
+
+            <h2>Introduction</h2>
+
+            <p>
+                PHP2Shell is the name given to two critical vulnerabilities
+                discovered in the PHP interpreter: CVE-2026-109618 and
+                CVE-2026-109619.
+            </p>
+
+            <p>
+                Both vulnerabilities can allow unauthenticated attackers
+                to execute arbitrary code remotely on vulnerable systems.
+                The vulnerabilities became publicly known in October 2026
+                and received a CVSS v4.0 score of 9.2.
+            </p>
+
+            <p>
+                PHP is widely used to power websites, web applications
+                and content management systems. Because of its widespread
+                deployment, vulnerabilities in the PHP interpreter can
+                expose a large number of internet-facing systems.
+            </p>
+
+
+            <h2>Understanding the Vulnerabilities</h2>
+
+            <p>
+                PHP2Shell consists of two separate vulnerabilities
+                involving memory management and error handling inside
+                the PHP interpreter.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>CVE-2026-109618:</strong>
+                    Improper memory handling during out-of-memory
+                    error processing can leave request memory
+                    in an unsafe state.
+                </li>
+
+                <li>
+                    <strong>CVE-2026-109619:</strong>
+                    Improper handling of fatal errors can leave
+                    references to memory that has already been freed.
+                </li>
+            </ul>
+
+            <p>
+                Under vulnerable conditions, these memory-related
+                issues can be exploited to achieve remote code
+                execution with the privileges of the PHP process.
+            </p>
+
+            <p>
+                Exploitation depends on the PHP version, deployment
+                architecture and system configuration. Apache
+                mod_php deployments were identified as particularly
+                exposed.
+            </p>
+
+
+            <h2>Exploitation and Malware Delivery</h2>
+
+            <p>
+                Following public disclosure, security researchers
+                observed attempts to exploit PHP2Shell against
+                internet-facing systems.
+            </p>
+
+            <p>
+                One particularly interesting case involved activity
+                attempting to deliver a Mirai-derived botnet variant
+                known as <strong>Potassium</strong>.
+            </p>
+
+            <p>
+                Sophos researchers documented an attempted delivery
+                involving a Linux ELF payload. The observed activity
+                was stopped before the malware reached the targeted
+                system. This is an important distinction: an
+                exploitation attempt does not automatically mean
+                that a system was successfully compromised.
+            </p>
+
+
+            <h2>Potassium: A Mirai-Derived Malware Variant</h2>
+
+            <p>
+                Potassium is a Mirai-derived botnet variant observed
+                in research involving PHP2Shell exploitation attempts.
+                It demonstrates how attackers may use newly discovered
+                vulnerabilities to expand existing botnets.
+            </p>
+
+            <p>
+                Analysis of the malware identified several capabilities:
+            </p>
+
+            <ul>
+                <li>
+                    Downloading additional malware payloads.
+                </li>
+
+                <li>
+                    Communicating with command-and-control infrastructure.
+                </li>
+
+                <li>
+                    Supporting distributed denial-of-service (DDoS)
+                    attacks.
+                </li>
+
+                <li>
+                    Targeting Linux systems through executable ELF payloads.
+                </li>
+            </ul>
+
+            <p>
+                Its connection to the Mirai family makes this activity
+                particularly relevant to IoT and Linux malware research.
+            </p>
+
+
+            <h2>What Can Security Analysts Investigate?</h2>
+
+            <p>
+                When investigating potential PHP2Shell exploitation,
+                analysts should look beyond the original HTTP request
+                and examine what happened on the affected server.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Process activity:</strong>
+                    Unexpected child processes launched by PHP workers
+                    or web server processes.
+                </li>
+
+                <li>
+                    <strong>Filesystem activity:</strong>
+                    Unexpected executable files, scripts or web shells
+                    appearing in web directories.
+                </li>
+
+                <li>
+                    <strong>Network activity:</strong>
+                    Unexpected outbound connections initiated by
+                    PHP processes.
+                </li>
+
+                <li>
+                    <strong>Web server logs:</strong>
+                    Suspicious POST requests and unusual
+                    multipart/form-data requests.
+                </li>
+
+                <li>
+                    <strong>System logs:</strong>
+                    PHP worker crashes, memory errors and unexpected
+                    service behaviour.
+                </li>
+            </ul>
+
+            <p>
+                Correlating these observations can help analysts
+                determine whether suspicious requests resulted in
+                further activity on a system.
+            </p>
+
+
+            <h2>Why PHP2Shell Matters</h2>
+
+            <p>
+                PHP2Shell demonstrates how vulnerabilities in widely
+                deployed software can become an entry point for
+                malware distribution.
+            </p>
+
+            <p>
+                It also highlights the relationship between
+                vulnerability exploitation and existing malware
+                ecosystems. Rather than developing an entirely new
+                malware family, attackers may attempt to reuse
+                established botnet infrastructure and payloads.
+            </p>
+
+            <p>
+                For defenders, this makes patch management,
+                process monitoring, network visibility and
+                behavioural detection especially important.
+            </p>
+
+
+            <h2>Mitigation</h2>
+
+            <p>
+                Organisations running PHP should identify affected
+                deployments and install the latest security updates
+                provided by the PHP project or their software vendor.
+            </p>
+
+            <p>
+                Unsupported PHP versions should be upgraded to
+                supported releases. Systems should also be reviewed
+                for suspicious processes, unexpected files and
+                unusual outbound network connections.
+            </p>
+
+            <p>
+                Security monitoring should include PHP worker
+                behaviour, web server logs and endpoint telemetry.
+            </p>
+
+
+            <h2>Conclusion</h2>
+
+            <p>
+                PHP2Shell is a useful example of how critical
+                software vulnerabilities can attract threat actors
+                seeking to distribute existing malware.
+            </p>
+
+            <p>
+                The observed attempts involving Potassium demonstrate
+                the connection between web application vulnerabilities
+                and Mirai-derived botnets.
+            </p>
+
+            <p>
+                Understanding both the vulnerability and the
+                behaviour of the malware being delivered is an
+                important part of modern malware analysis.
+            </p>
+
+
+            <h2>References</h2>
+
+            <ul>
+                <li>
+                    <a href="https://www.sophos.com/en-us/security-advisories/sophos-sa-20261021-php2shell"
+                       target="_blank" rel="noopener noreferrer">
+                        Sophos – PHP2Shell Security Advisory
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.sophos.com/en-us/blog/proof-of-concept-exploit-released-for-php-vulnerabilities-109618-109619"
+                       target="_blank" rel="noopener noreferrer">
+                        Sophos – PHP2Shell Exploitation Research
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.elastic.co/security-labs/threat-command/php2shell-php-rce-detection"
+                       target="_blank" rel="noopener noreferrer">
+                        Elastic Security Labs – PHP2Shell Detection
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.securityweek.com/mirai-botnet-operators-join-php2shell-attacks-as-aslr-bypass-exploits-emerge/"
+                       target="_blank" rel="noopener noreferrer">
+                        SecurityWeek – Mirai Botnet and PHP2Shell
+                    </a>
+                </li>
+            </ul>
+
+            <a href="index.html" class="back-link">
+                ← Back to Research
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <p>© 2026 NullTrace</p>
+    </footer>
+
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e53deeb3c9ca4c6599cd9f917bdde157"}'></script><!-- End Cloudflare Web Analytics -->
+
+
+</body>
+</html>
